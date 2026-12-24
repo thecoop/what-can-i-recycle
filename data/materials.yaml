@@ -1,0 +1,290 @@
+# Canonical list of things a person might want to recycle.
+# category: paper | plastic | tin | glass | batteries | food | garden-waste | other
+# polymer (plastic only): PET | HDPE | PVC | LDPE | PP | PS | OTHER   (resin codes 1-7)
+# default: general UK guidance, shown when a council has no specific rule.
+
+# ---------------------------------------------------------------- paper
+paper-card:
+  name: Clean paper and card
+  category: paper
+  icon: "📄"
+  synonyms: [paper, office paper, junk mail, leaflets, card]
+  default: {route: stream}
+newspapers-magazines:
+  name: Newspapers and magazines
+  category: paper
+  icon: "📰"
+  synonyms: [newspaper, magazine, catalogue]
+  default: {route: stream}
+cardboard-box:
+  name: Cardboard boxes
+  category: paper
+  icon: "📦"
+  synonyms: [cardboard, cereal box, packaging box, corrugated]
+  default: {route: stream, note: "Flatten boxes. Remove plastic tape where you can."}
+pizza-box:
+  name: Pizza box
+  category: paper
+  icon: "🍕"
+  synonyms: [takeaway box, greasy cardboard]
+  default: {route: general-waste, note: "Clean card from the lid can be recycled. Greasy or food-stained card cannot."}
+drinks-carton:
+  name: Drinks and food cartons
+  category: paper
+  icon: "🧃"
+  synonyms: [tetra pak, juice carton, milk carton, soup carton]
+  default: {route: stream, note: "Rinse and flatten. Many councils collect cartons with plastics and cans, not with paper."}
+paper-cup:
+  name: Disposable coffee cup
+  category: paper
+  icon: "☕"
+  synonyms: [takeaway cup, coffee cup, hot drink cup]
+  default: {route: general-waste, note: "The plastic lining stops most councils recycling these. Some shops and cafes run their own take-back."}
+wrapping-paper:
+  name: Wrapping paper
+  category: paper
+  icon: "🎁"
+  synonyms: [gift wrap, christmas wrapping]
+  default: {route: stream, note: "Scrunch test: paper that stays scrunched can be recycled. Foil, glitter or plastic coated paper cannot."}
+shredded-paper:
+  name: Shredded paper
+  category: paper
+  icon: "📃"
+  default: {route: general-waste, note: "Many councils do not take loose shreds. Check your council, or compost it."}
+tissues-kitchen-roll:
+  name: Tissues, kitchen roll and paper towels
+  category: paper
+  icon: "🧻"
+  synonyms: [napkin, paper towel]
+  default: {route: general-waste}
+
+# -------------------------------------------------------------- plastic
+pet-bottle:
+  name: Drinks bottle (PET)
+  category: plastic
+  icon: "💧"
+  polymer: PET
+  synonyms: [water bottle, fizzy drink bottle, squash bottle, juice bottle]
+  default: {route: stream, note: "Empty and rinse. Put the cap back on if your council says so."}
+pet-tray:
+  name: Food tray or punnet (PET)
+  category: plastic
+  icon: "🍓"
+  polymer: PET
+  synonyms: [fruit punnet, meat tray, ready meal tray, salad tray]
+  default: {route: stream, note: "Black plastic trays are often not detected by sorting machines. Check your council."}
+hdpe-bottle:
+  name: Milk bottle, detergent or shampoo bottle (HDPE)
+  category: plastic
+  icon: "🧴"
+  polymer: HDPE
+  synonyms: [milk jug, bleach bottle, shower gel, shampoo bottle, cleaning bottle]
+  default: {route: stream}
+pvc-packaging:
+  name: Packaging marked PVC (3)
+  category: plastic
+  icon: "💊"
+  polymer: PVC
+  synonyms: [blister pack, clear plastic packaging, pipe]
+  default: {route: general-waste, note: "PVC is rarely accepted from households."}
+ldpe-film:
+  name: Plastic film and carrier bags (LDPE)
+  category: plastic
+  icon: "🛍️"
+  polymer: LDPE
+  synonyms: [carrier bag, bread bag, bag for life, cling film, bubble wrap, freezer bag, cereal liner, plastic wrap]
+  default: {route: drop-off, where: supermarket, note: "Clean, dry film goes to supermarket collection points. A few councils collect it at the kerbside."}
+ldpe-squeezy-bottle:
+  name: Squeezy bottle (LDPE)
+  category: plastic
+  icon: "🍯"
+  polymer: LDPE
+  synonyms: [ketchup bottle, honey bottle, squeezy bottle]
+  default: {route: stream}
+pp-tub:
+  name: Tub, pot or margarine tub (PP)
+  category: plastic
+  icon: "🥡"
+  polymer: PP
+  synonyms: [margarine tub, yoghurt pot, takeaway container, hummus pot, ice cream tub]
+  default: {route: stream}
+pp-lid:
+  name: Bottle caps and lids (PP or HDPE)
+  category: plastic
+  icon: "🔘"
+  polymer: [PP, HDPE]
+  synonyms: [bottle top, jar lid, plastic cap]
+  default: {route: stream, note: "Put caps back on the bottle if your council allows."}
+ps-pot:
+  name: Yoghurt pot or cup (PS)
+  category: plastic
+  icon: "🍮"
+  polymer: PS
+  synonyms: [dessert pot, plastic cup, disposable cup]
+  default: {route: general-waste, note: "Polystyrene pots are accepted by some councils only."}
+ps-foam:
+  name: Polystyrene foam packaging (expanded PS)
+  category: plastic
+  icon: "🧊"
+  polymer: PS
+  synonyms: [styrofoam, packaging foam, foam tray, takeaway box, polystyrene]
+  default: {route: general-waste, note: "Rarely accepted at the kerbside. A few recycling centres take clean foam."}
+crisp-packet:
+  name: Crisp packet and foil-lined pouch
+  category: plastic
+  icon: "🥔"
+  polymer: OTHER
+  synonyms: [crisp bag, snack wrapper, chocolate wrapper, pet food pouch, baby food pouch, sweet wrapper]
+  default: {route: drop-off, where: supermarket, note: "Multi-layer packaging. Some supermarkets and schemes take them. Many councils do not."}
+compostable-plastic:
+  name: Compostable or biodegradable plastic
+  category: plastic
+  icon: "🌱"
+  polymer: OTHER
+  synonyms: [PLA, bioplastic, compostable bag, compostable cup]
+  default: {route: general-waste, note: "Does not belong in plastic recycling. Use food waste caddy only if your council says so."}
+plastic-other-rigid:
+  name: Other hard plastic (toys, buckets, hangers)
+  category: plastic
+  icon: "🧸"
+  polymer: OTHER
+  synonyms: [plastic toy, bucket, washing basket, coat hanger, plant pot, tupperware]
+  default: {route: drop-off, where: hwrc, note: "Not collected at the kerbside by most councils. Some recycling centres take hard plastics."}
+
+# ------------------------------------------------------------------ tin
+food-can:
+  name: Food tin or can (steel)
+  category: tin
+  icon: "🥫"
+  synonyms: [baked beans tin, soup can, tuna tin, pet food tin]
+  default: {route: stream, note: "Rinse. Labels can stay on."}
+drinks-can:
+  name: Drinks can (aluminium)
+  category: tin
+  icon: "🥤"
+  synonyms: [beer can, coke can, soda can]
+  default: {route: stream}
+aerosol:
+  name: Empty aerosol can
+  category: tin
+  icon: "💨"
+  synonyms: [deodorant, spray can, hairspray, air freshener]
+  default: {route: stream, note: "Only when empty. Leave the cap off where your council asks."}
+foil:
+  name: Aluminium foil and foil trays
+  category: tin
+  icon: "🥘"
+  synonyms: [tin foil, takeaway tray, foil tray, baking foil]
+  default: {route: stream, note: "Clean foil only. The scrunch test: a ball that stays scrunched can be recycled."}
+metal-lid:
+  name: Metal jar lid and bottle top
+  category: tin
+  icon: "🔩"
+  synonyms: [jar lid, bottle cap, crown cap]
+  default: {route: stream}
+paint-tin:
+  name: Paint tin
+  category: tin
+  icon: "🎨"
+  synonyms: [paint can]
+  default: {route: drop-off, where: hwrc, note: "Empty and dry tins only go in the kerbside metal bin. Liquid paint goes to the recycling centre."}
+
+# ---------------------------------------------------------------- glass
+glass-bottle:
+  name: Glass bottle
+  category: glass
+  icon: "🍾"
+  synonyms: [wine bottle, beer bottle, spirit bottle, sauce bottle]
+  default: {route: stream}
+glass-jar:
+  name: Glass jar
+  category: glass
+  icon: "🫙"
+  synonyms: [jam jar, pasta sauce jar, pickle jar, baby food jar]
+  default: {route: stream}
+drinking-glass:
+  name: Drinking glass, Pyrex or ovenware
+  category: glass
+  icon: "🥂"
+  synonyms: [pyrex, wine glass, tumbler, mug, glassware, oven dish, window glass, mirror]
+  default: {route: general-waste, note: "Heat-resistant and drinking glass melt at a different temperature to bottle glass."}
+
+# ------------------------------------------------------------ batteries
+household-batteries:
+  name: Household batteries (AA, AAA, button)
+  category: batteries
+  icon: "🔋"
+  synonyms: [AA, AAA, button cell, alkaline battery, rechargeable battery]
+  default: {route: drop-off, where: supermarket, note: "Never put batteries in general waste or kerbside recycling: they cause fires."}
+vape:
+  name: Vapes and e-cigarettes
+  category: batteries
+  icon: "🪫"
+  synonyms: [e-cigarette, disposable vape, vaping]
+  default: {route: drop-off, where: hwrc, note: "Contain a lithium battery. Many shops that sell vapes must take them back."}
+car-battery:
+  name: Car battery
+  category: batteries
+  icon: "🚗"
+  synonyms: [lead acid battery]
+  default: {route: drop-off, where: hwrc}
+
+# ----------------------------------------------------------------- food
+food-waste:
+  name: Food waste
+  category: food
+  icon: "🍎"
+  synonyms: [leftovers, peelings, scraps, tea bags, coffee grounds, bones]
+  default: {route: stream, note: "Use the food caddy if your council collects food waste. Otherwise it goes in general waste."}
+cooking-oil:
+  name: Used cooking oil
+  category: food
+  icon: "🛢️"
+  synonyms: [frying oil, fat, grease]
+  default: {route: drop-off, where: hwrc, note: "Never pour down the sink. Cool it and take it to a recycling centre."}
+
+# --------------------------------------------------------- garden-waste
+garden-waste:
+  name: Garden waste
+  category: garden-waste
+  icon: "🍃"
+  synonyms: [grass cuttings, hedge trimmings, leaves, prunings, weeds]
+  default: {route: stream, note: "Many councils charge for a garden waste bin or sack."}
+branches-logs:
+  name: Large branches and logs
+  category: garden-waste
+  icon: "🪵"
+  synonyms: [timber, tree trunk, wood]
+  default: {route: drop-off, where: hwrc}
+
+# ---------------------------------------------------------------- other
+textiles:
+  name: Clothes and textiles
+  category: other
+  icon: "👕"
+  synonyms: [clothes, shoes, bedding, towels, fabric]
+  default: {route: drop-off, where: bank, note: "Clean, dry textiles go to a clothing bank or charity shop."}
+small-electricals:
+  name: Small electrical items
+  category: other
+  icon: "🔌"
+  synonyms: [WEEE, toaster, kettle, hairdryer, phone charger, cable, remote control]
+  default: {route: drop-off, where: hwrc, note: "Many shops that sell electrical goods must take them back."}
+light-bulbs:
+  name: Light bulbs and tubes
+  category: other
+  icon: "💡"
+  synonyms: [LED bulb, fluorescent tube, CFL, lightbulb]
+  default: {route: drop-off, where: hwrc}
+nappies:
+  name: Nappies and wipes
+  category: other
+  icon: "👶"
+  synonyms: [diaper, baby wipes, sanitary products, wet wipes]
+  default: {route: general-waste}
+bulky-items:
+  name: Furniture and bulky items
+  category: other
+  icon: "🛋️"
+  synonyms: [sofa, mattress, wardrobe, carpet]
+  default: {route: drop-off, where: hwrc, note: "Most councils run a paid bulky waste collection."}

@@ -1,0 +1,45 @@
+id: cardiff
+name: Cardiff Council
+last_checked: 2026-12-23
+councils:
+  - {gss: W06000015, name: Cardiff Council}
+links:
+  bin_day: https://www.cardiff.gov.uk/ENG/resident/Rubbish-and-recycling/When-are-my-bins-collected/Pages/default.aspx
+  a_to_z: https://cardiff.gov.uk/mixedrecycling
+property_types: [house, flat]
+streams:
+  general: {name: General waste}
+  plastics-metal: {name: "Plastics, cans and metal"}
+  paper: {name: Paper and card}
+  glass: {name: Glass}
+  garden: {name: Garden waste}
+  food: {name: Food waste}
+containers:
+  - {stream: general, name: Black bin or bags, colour: "#2b2b2b"}
+  - {stream: plastics-metal, name: Red sack, colour: "#c0392b"}
+  - {stream: paper, name: Blue sack, colour: "#2b5fd9"}
+  - {stream: glass, name: Blue caddy, colour: "#3f8fd9", note: "Collected fortnightly."}
+  - {stream: garden, name: Green bin, colour: "#2e8b57"}
+  - {stream: food, name: Food caddy, colour: "#8a6d3b"}
+rules:
+  pet-bottle: {route: stream, stream: plastics-metal}
+  hdpe-bottle: {route: stream, stream: plastics-metal}
+  pp-tub: {route: stream, stream: plastics-metal}
+  pet-tray: {route: stream, stream: plastics-metal}
+  food-can: {route: stream, stream: plastics-metal}
+  drinks-can: {route: stream, stream: plastics-metal}
+  paper-card: {route: stream, stream: paper}
+  newspapers-magazines: {route: stream, stream: paper}
+  cardboard-box: {route: stream, stream: paper}
+  glass-bottle: {route: stream, stream: glass}
+  glass-jar: {route: stream, stream: glass}
+  garden-waste: {route: stream, stream: garden}
+  ldpe-film:
+    route: drop-off
+    where: supermarket
+    property_types: [flat]
+    note: "Soft plastic kerbside collection excludes flats."
+notes:
+  - "UNVERIFIED DRAFT. The council website blocks automated access, so these rules come from news reports and search summaries."
+  - "Cardiff approved a kerbside soft plastics collection in March 2026 (30 litre bags placed inside the red sack, houses only, summer 2026 target). Check whether it has started, then add a rule for houses."
+  - "Green bags stopped being supplied from 2 June 2025."

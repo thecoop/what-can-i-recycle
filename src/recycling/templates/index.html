@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>What can I recycle, <span class="grad">and where?</span></h1>
+    <p class="lead">Rules differ between UK councils. Enter your postcode to see your bins and collection days.</p>
+    <form method="post" action="{{ url_for('area_lookup') }}" class="postcode-form">
+      <input name="postcode" placeholder="Postcode, e.g. CB1 3EF" autocomplete="postal-code" required aria-label="Postcode"
+             {% if error %}aria-invalid="true"{% endif %} value="{{ request.form.get('postcode', loc.postcode if loc else '') }}">
+      <button type="submit">Find my council</button>
+    </form>
+    {% if error %}<small class="error">{{ error }}</small>{% endif %}
+    <p class="alt-link">Or <a href="{{ url_for('councils') }}">choose a council from the list</a> to see its bins and rules.</p>
+  </div>
+  <img class="hero-art" src="{{ url_for('static', filename='hero.svg') }}" alt="Four coloured recycling bins" width="460" height="210">
+</section>
+
+{% if unsupported %}
+<section class="panel">
+  <h2>Supported councils</h2>
+  <ul>{% for s in services.values() %}<li><a href="{{ url_for('area', service=s.id) }}">{{ s.name }}</a></li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if svc %}
+<section class="panel">
+  <h2>Your council</h2>
+  <a class="card tile-link" href="{{ url_for('area', service=svc.id) }}">
+    <span class="tile-icon">🗓️</span>
+    <span><strong>{{ svc.name }}</strong><br><small>Bins and collection days</small></span>
+  </a>
+</section>
+{% endif %}
+
+<section class="panel">
+  <h2>Find out how to recycle an item</h2>
+  <div class="cards">
+    <article class="card">
+      <h3>Not sure what it is?</h3>
+      <p>Answer a few questions to find out what it is made of and how to recycle it.</p>
+      <a href="{{ url_for('whatisit') }}" role="button">What is it?</a>
+    </article>
+    <article class="card">
+      <h3>Know what it is?</h3>
+      <input type="search" name="q" placeholder="crisp packet, PET, batteries..." aria-label="Search items"
+             hx-get="{{ url_for('search') }}" hx-trigger="input changed delay:250ms, search" hx-target="#results" hx-select="#results" hx-swap="outerHTML" hx-push-url="false">
+      <div id="results"></div>
+    </article>
+  </div>
+</section>
+{% endblock %}

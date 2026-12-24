@@ -1,0 +1,43 @@
+id: glasgow
+name: Glasgow City Council
+last_checked: 2026-12-23
+councils:
+  - {gss: S12000049, name: Glasgow City Council}
+links:
+  bin_day: https://www.glasgow.gov.uk/Collectiondays
+  a_to_z: https://glasgow.gov.uk/twinstream
+streams:
+  general: {name: General waste}
+  plastics-cans: {name: "Plastics, metals, cans and cartons"}
+  paper: {name: Paper and card}
+  glass: {name: Glass}
+  garden: {name: Garden waste}
+containers:
+  - {stream: general, name: Green bin, colour: "#2e8b57"}
+  - {stream: plastics-cans, name: Grey bin, colour: "#808080"}
+  - {stream: paper, name: Blue bin, colour: "#2b5fd9"}
+  - {stream: glass, name: Purple bin, colour: "#7b3fa0"}
+  - {stream: garden, name: Brown bin, colour: "#8a5a2b"}
+rules:
+  pet-bottle: {route: stream, stream: plastics-cans}
+  hdpe-bottle: {route: stream, stream: plastics-cans}
+  pp-tub: {route: stream, stream: plastics-cans}
+  pet-tray: {route: stream, stream: plastics-cans}
+  food-can: {route: stream, stream: plastics-cans}
+  drinks-can: {route: stream, stream: plastics-cans}
+  drinks-carton: {route: stream, stream: plastics-cans}
+  ldpe-film:
+    route: stream
+    stream: plastics-cans
+    note: "The council grey bin FAQ lists soft plastics and film. Not confirmed: the council page was not readable."
+    source: https://glasgow.gov.uk/article/8293/Grey-Bin-Recycling-Service-FAQ-s
+  paper-card: {route: stream, stream: paper}
+  newspapers-magazines: {route: stream, stream: paper}
+  cardboard-box: {route: stream, stream: paper}
+  glass-bottle: {route: stream, stream: glass}
+  glass-jar: {route: stream, stream: glass}
+  garden-waste: {route: stream, stream: garden}
+notes:
+  - "UNVERIFIED DRAFT. The council website blocks automated access, so these rules come from news reports and search summaries."
+  - "Check before launch: what goes in the blue bin (one council page still lists plastic bottles and cans), the purple glass bin, the green general waste bin, and food waste."
+  - "Grey and blue bins are collected every 4 weeks."

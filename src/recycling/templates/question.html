@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}What is it? | {{ site_name }}{% endblock %}
+{% block content %}
+<header class="page-banner">
+  <h1>{{ node.question }}</h1>
+  {% if node.help %}<p>{{ node.help }}</p>{% endif %}
+</header>
+<div class="tiles">
+  {% for a in node.answers %}
+    {% set icon = a.icon or (materials[a.result].icon if a.result else None) or '•' %}
+    <a class="tile" href="{% if a.next %}{{ url_for('whatisit', node=a.next) }}{% else %}{{ url_for('item', mid=a.result) }}{% endif %}">
+      <span class="tile-icon">{{ icon }}</span>
+      <span class="tile-label">{{ a.label }}</span>
+    </a>
+  {% endfor %}
+</div>
+{% if not is_start %}<p class="again"><a href="{{ url_for('whatisit') }}">&larr; Start again</a></p>{% endif %}
+{% endblock %}

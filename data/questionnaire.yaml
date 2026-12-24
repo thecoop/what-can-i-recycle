@@ -1,0 +1,148 @@
+# Each answer has a label and exactly one of `next` (another node) or `result` (a material id in materials.yaml).
+# Answers on the start node carry the category; every material under that branch must have the same category.
+start: start
+nodes:
+  start:
+    question: What kind of thing is it?
+    help: Pick the main material. You can search by name from the home page if you are not sure.
+    answers:
+      - {label: "Paper or card", icon: "📄", next: paper, category: paper}
+      - {label: "Plastic", icon: "🧴", next: plastic-code, category: plastic}
+      - {label: "Tin or metal", icon: "🥫", next: tin, category: tin}
+      - {label: "Glass", icon: "🍾", next: glass, category: glass}
+      - {label: "Batteries", icon: "🔋", next: batteries, category: batteries}
+      - {label: "Food", icon: "🍎", next: food, category: food}
+      - {label: "Garden waste", icon: "🍃", next: garden, category: garden-waste}
+      - {label: "Something else", icon: "🛋️", next: other, category: other}
+
+  paper:
+    question: What kind of paper or card is it?
+    answers:
+      - {label: "Newspaper or magazine", result: newspapers-magazines}
+      - {label: "Office paper, junk mail or leaflets", result: paper-card}
+      - {label: "Cardboard box", result: cardboard-box}
+      - {label: "Pizza box or greasy card", result: pizza-box}
+      - {label: "Drinks or food carton (Tetra Pak)", result: drinks-carton}
+      - {label: "Disposable coffee cup", result: paper-cup}
+      - {label: "Wrapping paper", result: wrapping-paper}
+      - {label: "Shredded paper", result: shredded-paper}
+      - {label: "Tissues, kitchen roll or paper towels", result: tissues-kitchen-roll}
+
+  plastic-code:
+    question: Is there a number inside a recycling triangle on it?
+    help: Look on the base or the back of the packaging. The number is from 1 to 7, and sometimes letters such as PET or HDPE sit below the triangle.
+    answers:
+      - {label: "1 (PET)", icon: "♻️", next: pet-shape}
+      - {label: "2 (HDPE)", icon: "♻️", next: hdpe-shape}
+      - {label: "3 (PVC)", icon: "♻️", result: pvc-packaging}
+      - {label: "4 (LDPE)", icon: "♻️", next: ldpe-shape}
+      - {label: "5 (PP)", icon: "♻️", next: pp-shape}
+      - {label: "6 (PS)", icon: "♻️", next: ps-shape}
+      - {label: "7 (other)", icon: "♻️", next: other-plastic-shape}
+      - {label: "No number, or I cannot find it", icon: "🔍", next: plastic-shape}
+
+  pet-shape:
+    question: What is the PET item?
+    answers:
+      - {label: "Bottle", result: pet-bottle}
+      - {label: "Tray or punnet", result: pet-tray}
+  hdpe-shape:
+    question: What is the HDPE item?
+    answers:
+      - {label: "Bottle (milk, detergent, shampoo)", result: hdpe-bottle}
+      - {label: "Cap or lid", result: pp-lid}
+  ldpe-shape:
+    question: What is the LDPE item?
+    answers:
+      - {label: "Bag or film", result: ldpe-film}
+      - {label: "Squeezy bottle", result: ldpe-squeezy-bottle}
+  pp-shape:
+    question: What is the PP item?
+    answers:
+      - {label: "Tub or pot", result: pp-tub}
+      - {label: "Cap or lid", result: pp-lid}
+      - {label: "Other hard item", result: plastic-other-rigid}
+  ps-shape:
+    question: What is the PS item?
+    answers:
+      - {label: "Pot or cup", result: ps-pot}
+      - {label: "Foam packaging", result: ps-foam}
+  other-plastic-shape:
+    question: What is the item?
+    answers:
+      - {label: "Crisp packet, wrapper or pouch", result: crisp-packet}
+      - {label: "Marked compostable or biodegradable", result: compostable-plastic}
+      - {label: "Other hard item", result: plastic-other-rigid}
+
+  plastic-shape:
+    question: What shape is it?
+    answers:
+      - {label: "Bottle", icon: "🧴", next: plastic-bottle}
+      - {label: "Tub, pot or tray", icon: "🥡", next: plastic-tub}
+      - {label: "Bag or wrapper", icon: "🛍️", next: plastic-wrap}
+      - {label: "Foam packaging", result: ps-foam}
+      - {label: "Cap or lid", result: pp-lid}
+      - {label: "Marked compostable", result: compostable-plastic}
+      - {label: "Other hard item", result: plastic-other-rigid}
+  plastic-bottle:
+    question: What was in the bottle?
+    answers:
+      - {label: "A drink (water, juice, fizzy)", result: pet-bottle}
+      - {label: "Milk, cleaning product or shampoo", result: hdpe-bottle}
+      - {label: "A sauce or something you squeeze", result: ldpe-squeezy-bottle}
+  plastic-tub:
+    question: What kind of container is it?
+    answers:
+      - {label: "Shallow tray or fruit punnet", result: pet-tray}
+      - {label: "Thick tub (margarine, takeaway, hummus)", result: pp-tub}
+      - {label: "Thin pot (yoghurt, dessert)", result: ps-pot}
+  plastic-wrap:
+    question: What does it feel like?
+    answers:
+      - {label: "Soft and stretchy, such as a carrier bag or cling film", result: ldpe-film}
+      - {label: "Crinkly, foil-lined or shiny inside, such as a crisp packet", result: crisp-packet}
+
+  tin:
+    question: What is it?
+    answers:
+      - {label: "Food tin", result: food-can}
+      - {label: "Drinks can", result: drinks-can}
+      - {label: "Aerosol", result: aerosol}
+      - {label: "Foil or foil tray", result: foil}
+      - {label: "Jar lid or bottle top", result: metal-lid}
+      - {label: "Paint tin", result: paint-tin}
+
+  glass:
+    question: What is it?
+    answers:
+      - {label: "Bottle", result: glass-bottle}
+      - {label: "Jar", result: glass-jar}
+      - {label: "Drinking glass, Pyrex, window or mirror", result: drinking-glass}
+
+  batteries:
+    question: What kind of battery is it?
+    answers:
+      - {label: "Household battery (AA, AAA, button)", result: household-batteries}
+      - {label: "Vape or e-cigarette", result: vape}
+      - {label: "Car battery", result: car-battery}
+
+  food:
+    question: What is it?
+    answers:
+      - {label: "Leftovers, peelings, tea bags", result: food-waste}
+      - {label: "Used cooking oil or fat", result: cooking-oil}
+
+  garden:
+    question: What is it?
+    answers:
+      - {label: "Grass, leaves, hedge trimmings", result: garden-waste}
+      - {label: "Large branches or logs", result: branches-logs}
+
+  other:
+    question: What is it?
+    answers:
+      - {label: "Clothes, shoes or bedding", result: textiles}
+      - {label: "Small electrical item", result: small-electricals}
+      - {label: "Light bulb or tube", result: light-bulbs}
+      - {label: "Nappies or wipes", result: nappies}
+      - {label: "Furniture or bulky item", result: bulky-items}

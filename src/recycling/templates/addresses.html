@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Choose your address</h1>
+<p>{{ svc.name }}, {{ postcode }}</p>
+<form method="post" action="{{ url_for('area_select') }}">
+  <input type="hidden" name="postcode" value="{{ postcode }}">
+  <input type="hidden" name="service" value="{{ svc.id }}">
+  <select name="uprn" required aria-label="Address">
+    <option value="" disabled selected>Select an address</option>
+    {% for a in addresses %}<option value="{{ a.uprn }}">{{ a.label }}</option>{% endfor %}
+  </select>
+  <button type="submit">Show my bins</button>
+</form>
+<p><small>We store your postcode and address number in one cookie so you do not have to enter them again.
+<a href="{{ url_for('privacy') }}">Details</a></small></p>
+<p><a href="{{ url_for('area', service=svc.id) }}">Skip: show the rules for {{ svc.name }} without collection days</a></p>
+{% endblock %}

@@ -1,0 +1,64 @@
+id: bexley
+name: London Borough of Bexley
+last_checked: 2026-12-23
+councils:
+  - {gss: E09000004, name: London Borough of Bexley}
+links:
+  bin_day: https://waste.bexley.gov.uk/waste
+  a_to_z: https://bexley.gov.uk/services/rubbish-and-recycling/recycling/which-bin-should-i-use
+lookup:
+  adapter: bexley
+  rounds:
+    "Blue Lidded Wheelie Bin (Paper and card)": paper
+    "White Lidded Wheelie Bin (Plastics, cans and glass)": mixed
+    "Green Wheelie Bin (Non-recyclable waste)": general
+    "Brown Caddy (Food waste)": food
+    "Brown Wheelie Bin (Garden waste)": garden
+property_types: [house, box, communal]
+streams:
+  general: {name: General waste}
+  paper: {name: Paper and card}
+  mixed: {name: "Plastics, glass, cans and cartons"}
+  food: {name: Food waste}
+  garden: {name: Garden waste}
+containers:
+  - {stream: general, name: Green wheelie bin, colour: "#2e8b57", property_types: [house]}
+  - {stream: paper, name: Blue-lid wheelie bin, colour: "#2b5fd9", property_types: [house]}
+  - {stream: mixed, name: White-lid wheelie bin, colour: "#cfcfcf", property_types: [house]}
+  - {stream: paper, name: Green box, colour: "#2e8b57", property_types: [box], note: "For homes that cannot take wheelie bins."}
+  - {stream: mixed, name: Black and maroon boxes, colour: "#6b1d2a", property_types: [box]}
+  - {stream: paper, name: Blue communal bin, colour: "#2b5fd9", property_types: [communal]}
+  - {stream: mixed, name: Green and silver communal bin, colour: "#8aa09a", property_types: [communal]}
+  - {stream: food, name: Brown food caddy and kitchen caddy, colour: "#8a6d3b"}
+  - {stream: garden, name: Brown wheelie bin, colour: "#8a5a2b", property_types: [house], note: "Paid subscription."}
+rules:
+  paper-card: {route: stream, stream: paper}
+  newspapers-magazines: {route: stream, stream: paper}
+  cardboard-box: {route: stream, stream: paper}
+  pet-bottle: {route: stream, stream: mixed}
+  hdpe-bottle: {route: stream, stream: mixed}
+  pp-tub: {route: stream, stream: mixed}
+  pet-tray: {route: stream, stream: mixed}
+  food-can: {route: stream, stream: mixed}
+  drinks-can: {route: stream, stream: mixed}
+  drinks-carton: {route: stream, stream: mixed}
+  glass-bottle: {route: stream, stream: mixed}
+  glass-jar: {route: stream, stream: mixed}
+  ldpe-film:
+    route: not-accepted
+    note: "Film, carrier bags and crisp packets are not accepted. The council gives no supermarket advice."
+    source: https://www.bexley.gov.uk/services/rubbish-and-recycling/recycling/what-goes-my-recycling-wheelie-bins
+  crisp-packet:
+    route: not-accepted
+    source: https://www.bexley.gov.uk/services/rubbish-and-recycling/recycling/what-goes-my-recycling-wheelie-bins
+  household-batteries:
+    route: drop-off
+    where: hwrc
+    note: "Take to a recycling centre or a recycling bank. Never in general waste."
+  small-electricals: {route: drop-off, where: hwrc}
+  light-bulbs: {route: drop-off, where: hwrc}
+  food-waste: {route: stream, stream: food}
+notes:
+  - "Partly verified: the wheelie bin page was read. Box and communal colours come from search summaries."
+  - "Garden waste for houses is a paid subscription. The price and details were not found."
+  - "Collection frequency was not found."

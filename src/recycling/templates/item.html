@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ mat.name }} | {{ site_name }}{% endblock %}
+{% block content %}
+<header class="page-banner item-banner">
+  <span class="big-icon">{{ mat.icon or '♻️' }}</span>
+  <div>
+    <h1>{{ mat.name }}</h1>
+    {% if mat.polymer_list %}
+    <p>
+      {% for p in mat.polymer_list %}
+        <span class="tag">{{ POLYMERS[p][0] }} &middot; {{ p if p != 'OTHER' else 'Other' }}</span> {{ POLYMERS[p][1] }}{% if not loop.last %}; {% endif %}
+      {% endfor %}
+    </p>
+    {% endif %}
+  </div>
+</header>
+
+{% macro bin_cards(bins) %}
+  <div class="bin-row">
+  {% for c in bins %}
+    <div class="bin-big" style="--bin: {{ c.colour }}; color: {{ c.colour|text_on }}">
+      <span class="bin-big-icon">🗑️</span>
+      <strong>{{ c.name }}</strong>
+      {% if c.property_types != ['all'] %}<small>{{ c.property_types|join(', ')|replace('-', ' ') }}</small>{% endif %}
+      {% if next_uprn %}
+        <span class="bin-next" hx-get="{{ url_for('next_collection', service=svc.id, uprn=next_uprn, stream=c.stream) }}"
+              hx-trigger="load" hx-target="this" hx-select="unset" hx-swap="innerHTML">Checking collection day&hellip;</span>
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+{% endmacro %}
+
+{% if svc %}
+  <section class="panel panel-result">
+    <h2>In {{ svc.name }}</h2>
+    {% if rule %}
+      <p class="verdict"><strong>{{ ROUTE_TEXT[rule.route] }}.</strong>
+        {% if rule.route == 'drop-off' %}Take it to {{ WHERE_TEXT[rule.where] }}.{% endif %}</p>
+      {% if bins %}{{ bin_cards(bins) }}{% endif %}
+      {% if rule.note %}<p>{{ rule.note }}</p>{% endif %}
+      {% if rule.source %}<small><a href="{{ rule.source }}" rel="noopener">Council source</a></small>{% endif %}
+    {% else %}
+      <p class="verdict"><strong>{{ ROUTE_TEXT[mat.default.route] }}</strong>{% if mat.default.where %}: {{ WHERE_TEXT[mat.default.where] }}{% endif %}.</p>
+      {% if bins %}{{ bin_cards(bins) }}{% endif %}
+      {% if mat.default.note %}<p>{{ mat.default.note }}</p>{% endif %}
+      <p><small>General UK guidance. {{ svc.name }} has no specific rule for this item: check with the council.
+        <a href="{{ svc.links.a_to_z or svc.links.bin_day }}" rel="noopener">Council website</a></small></p>
+    {% endif %}
+  </section>
+{% else %}
+  <section class="panel panel-result">
+    <h2>General UK guidance</h2>
+    <p class="verdict"><strong>{{ ROUTE_TEXT[mat.default.route] }}</strong>{% if mat.default.where %}: {{ WHERE_TEXT[mat.default.where] }}{% endif %}.</p>
+    {% if mat.default.note %}<p>{{ mat.default.note }}</p>{% endif %}
+    <p><a href="{{ url_for('index') }}">Enter your postcode</a> for your council's rules.</p>
+  </section>
+{% endif %}
+
+<p class="again"><a href="{{ url_for('whatisit') }}">&larr; Check another item</a></p>
+{% endblock %}

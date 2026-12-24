@@ -1,0 +1,2 @@
+Next collection: <strong>{{ next_date.strftime('%a %-d %b') }}</strong>
+({% set d = (next_date - today).days %}{% if d == 0 %}today{% elif d == 1 %}tomorrow{% else %}in {{ d }} days{% endif %})

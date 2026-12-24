@@ -1,0 +1,38 @@
+id: hackney
+name: London Borough of Hackney
+last_checked: 2026-12-23
+councils:
+  - {gss: E09000012, name: London Borough of Hackney}
+links:
+  bin_day: https://hackney.gov.uk/waste-collections
+  a_to_z: https://hackney.gov.uk/green-sacks
+# Lookup disabled: on 2026-12-23 the Hackney waste API (adapters/hackney.py) returned no containers for
+# any of 11 addresses tested in E8 3PJ, so collection days cannot be shown. Re-enable with:
+# lookup:
+#   adapter: hackney
+#   rounds: {"<bin name from probe output>": recycling}
+property_types: [street-level, estate, high-street]
+streams:
+  general: {name: Rubbish}
+  recycling: {name: Mixed recycling}
+  food: {name: Food waste}
+  garden: {name: Garden waste}
+containers:
+  - {stream: recycling, name: Green sack, colour: "#2e8b57", property_types: [street-level]}
+  - {stream: recycling, name: Green sack in set time bands, colour: "#2e8b57", property_types: [high-street], note: "Sacks go out in set time bands, twice a day."}
+  - {stream: recycling, name: Communal recycling bin, colour: "#2b5fd9", property_types: [estate]}
+  - {stream: general, name: Black bin or sack, colour: "#2b2b2b"}
+  - {stream: food, name: Food caddy, colour: "#8a6d3b"}
+  - {stream: garden, name: Garden waste (paid permit), colour: "#8a5a2b", note: "Paid subscription since May 2024."}
+rules:
+  ldpe-film:
+    route: drop-off
+    where: supermarket
+    note: "Carrier bags go to supermarket film recycling."
+    source: https://hackney.gov.uk/waste-collections
+  food-waste: {route: stream, stream: food}
+  garden-waste: {route: stream, stream: garden}
+notes:
+  - "UNVERIFIED DRAFT. The accepted-items list for green sacks was not confirmed, so most items show general UK guidance."
+  - "Recycling and food are collected weekly. Rubbish and garden waste are collected every 2 weeks."
+  - "Reuse and recycling centres are in Islington, Walthamstow and Wood Green."

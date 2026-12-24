@@ -1,0 +1,64 @@
+id: cornwall
+name: Cornwall Council
+last_checked: 2026-12-23
+councils:
+  - {gss: E06000052, name: Cornwall Council}
+links:
+  bin_day: https://www.cornwall.gov.uk/myarea
+  a_to_z: https://www.cornwall.gov.uk/rubbish-recycling-and-waste/recycling/recycling-collections-overview/
+  hwrc: https://www.cornwall.gov.uk/rubbish-recycling-and-waste/household-waste-and-recycling-centres/visiting-the-household-waste-and-recycling-centres/
+lookup:
+  adapter: cornwall
+  rounds:
+    "Rubbish": general
+    "Recycling": [plastics-metal, cardboard, paper, glass-textiles]
+    "Food": food
+    "Garden": garden
+streams:
+  general: {name: Rubbish}
+  plastics-metal: {name: "Plastic, cartons and metal packaging"}
+  cardboard: {name: Cardboard}
+  paper: {name: Paper}
+  glass-textiles: {name: Glass and textiles}
+  food: {name: Food waste}
+  garden: {name: Garden waste}
+containers:
+  - {stream: general, name: Rubbish wheelie bin or sack, colour: "#2b2b2b"}
+  - {stream: plastics-metal, name: Red bag, colour: "#c0392b"}
+  - {stream: cardboard, name: Orange bag, colour: "#e8821e"}
+  - {stream: paper, name: Blue bag, colour: "#2b5fd9"}
+  - {stream: glass-textiles, name: Black box, colour: "#4a4a4a"}
+  - {stream: food, name: Food caddy, colour: "#8a6d3b"}
+  - {stream: garden, name: Garden waste bin (subscription), colour: "#2e8b57"}
+rules:
+  paper-card: {route: stream, stream: paper}
+  newspapers-magazines: {route: stream, stream: paper}
+  cardboard-box: {route: stream, stream: cardboard}
+  drinks-carton: {route: stream, stream: plastics-metal}
+  pet-bottle: {route: stream, stream: plastics-metal}
+  pet-tray: {route: stream, stream: plastics-metal}
+  hdpe-bottle: {route: stream, stream: plastics-metal}
+  pp-tub: {route: stream, stream: plastics-metal}
+  ldpe-squeezy-bottle: {route: stream, stream: plastics-metal}
+  food-can: {route: stream, stream: plastics-metal}
+  drinks-can: {route: stream, stream: plastics-metal}
+  ldpe-film:
+    route: stream
+    stream: plastics-metal
+    note: "Put clean bags and wrappers in a carrier or bread bag tied at the top. Place it in the red bag, or on top of the black box if the red bag is full. Cling film: the council's pages disagree, so check its A to Z."
+    source: https://www.cornwall.gov.uk/rubbish-recycling-and-waste/recycling/recycle-more-from-home/
+  crisp-packet:
+    route: stream
+    stream: plastics-metal
+    note: "Put crisp packets and foil-lined packaging in a tied bag, with other soft plastic."
+    source: https://www.cornwall.gov.uk/rubbish-recycling-and-waste/recycling/recycle-more-from-home/
+  glass-bottle: {route: stream, stream: glass-textiles}
+  glass-jar: {route: stream, stream: glass-textiles}
+  textiles: {route: stream, stream: glass-textiles}
+  food-waste: {route: stream, stream: food}
+  garden-waste: {route: stream, stream: garden}
+notes:
+  - "Partly verified from the council's recycling pages. Check each rule against the council A to Z before relying on it."
+  - "The collection day lookup shows only your next collection of each service. All recycling bags are collected on the same day."
+  - "Plastic bins are not collected. Clean plastic bins can go to 11 of the household waste and recycling centres."
+  - "Mid west Cornwall moved to new collection days and weeks in March 2025. Check your posted calendar if your days changed."

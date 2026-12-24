@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1fa96a">
+  <meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"[45]..","swap":true,"error":true}]}'>
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='pico.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  <script src="{{ url_for('static', filename='htmx.min.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='site.js') }}" defer></script>
+</head>
+<body hx-boost="true" hx-select="main" hx-target="main" hx-swap="outerHTML">
+  <header class="site-header">
+    <nav class="container">
+      <a href="{{ url_for('index') }}" class="brand"><img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="34" height="34"><span>{{ site_name }}</span></a>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}" {% if request.endpoint in ('index', 'councils', 'area_lookup', 'area', 'area_select') %}aria-current="page"{% endif %}>My council</a></li>
+        <li><a href="{{ url_for('whatisit') }}" {% if request.endpoint in ('whatisit', 'item', 'search') %}aria-current="page"{% endif %}>What is it?</a></li>
+        <li><a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="container">
+    <small>
+      <a href="{{ url_for('privacy') }}">Privacy and cookie</a>
+      {% if loc %}
+        &middot; Location saved: {{ loc.postcode }}
+        <form method="post" action="{{ url_for('forget') }}" class="inline"><button class="link" type="submit">Forget me</button></form>
+      {% endif %}
+    </small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Choose a council | {{ site_name }}{% endblock %}
+{% block content %}
+<header class="page-banner">
+  <h1>Choose a council</h1>
+  <p>See the bins and recycling rules for a council. To see collection days, <a href="{{ url_for('index') }}">enter your postcode</a>.</p>
+</header>
+<div class="tiles council-tiles">
+  {% for s in ordered %}
+    <a class="tile" href="{{ url_for('area', service=s.id) }}">
+      <span class="tile-icon">🏛️</span>
+      <span class="tile-label">{{ s.name }}</span>
+    </a>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% if failed %}
+  <p>We cannot show your collection days right now. <a href="{{ svc.links.bin_day }}" rel="noopener">Check on the council website</a>.</p>
+{% elif not rows %}
+  <p>No upcoming collections found. <a href="{{ svc.links.bin_day }}" rel="noopener">Check on the council website</a>.</p>
+{% else %}
+  <div class="next-grid">
+  {% for c, colour, days in next_up %}
+    <div class="next-card" style="--bin: {{ colour or '#888888' }}">
+      <span class="next-label">{{ c.round_label }}</span>
+      <strong class="next-date">{{ c.date.strftime('%a %-d %b') }}</strong>
+      <span class="next-in">{% if days == 0 %}Today{% elif days == 1 %}Tomorrow{% else %}In {{ days }} days{% endif %}</span>
+    </div>
+  {% endfor %}
+  </div>
+  <details class="full-schedule">
+    <summary>Full schedule</summary>
+    <table class="striped">
+      <thead><tr><th>Date</th><th>Collection</th></tr></thead>
+      <tbody>
+      {% for c, colour in rows %}
+        <tr><td>{{ c.date.strftime('%a %-d %b') }}</td><td>{% if colour %}<span class="swatch" style="background:{{ colour }}"></span>{% endif %}{{ c.round_label }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </details>
+{% endif %}

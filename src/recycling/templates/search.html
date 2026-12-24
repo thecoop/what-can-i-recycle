@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-banner"><h1>Search</h1></header>
+<form method="get" action="{{ url_for('search') }}"><input type="search" name="q" value="{{ q }}" autofocus></form>
+<div id="results">
+  {% if results %}
+    <ul class="pills results">{% for mid, m in results %}
+      <li><a href="{{ url_for('item', mid=mid) }}">{{ m.icon or '' }} {{ m.name }}
+        {% if m.polymer_list %}<small>({{ m.polymer_list|join(', ') }})</small>{% endif %}</a></li>
+    {% endfor %}</ul>
+  {% elif q %}
+    <p>No match. Try <a href="{{ url_for('whatisit') }}">the question guide</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

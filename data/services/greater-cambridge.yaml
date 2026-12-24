@@ -1,0 +1,61 @@
+id: greater-cambridge
+name: Greater Cambridge (Cambridge City and South Cambridgeshire)
+last_checked: 2026-12-23
+councils:
+  - {gss: E07000008, name: Cambridge City Council}
+  - {gss: E07000012, name: South Cambridgeshire District Council}
+links:
+  bin_day: https://www.cambridge.gov.uk/check-your-bin-day
+  a_to_z: https://www.cambridge.gov.uk/recycling-and-rubbish-a-to-z/
+lookup:
+  adapter: greater-cambridge
+  rounds:
+    "Black bin": general
+    "Blue bin": recycling
+    "Green bin": garden
+    "Food waste": food
+streams:
+  general: {name: General waste}
+  recycling: {name: Dry recycling, description: "Paper, card, cans, glass, plastic bottles, pots, tubs, trays and clean soft plastic."}
+  garden: {name: Garden waste}
+  food: {name: Food waste}
+containers:
+  - {stream: general, name: Black bin, colour: "#2b2b2b"}
+  - {stream: recycling, name: Blue bin, colour: "#2b5fd9"}
+  - {stream: garden, name: Green bin, colour: "#2e8b57"}
+  - {stream: food, name: Food caddy, colour: "#8a6d3b", note: "Weekly food collection started at some addresses on 15 December 2026."}
+rules:
+  paper-card: {route: stream, stream: recycling}
+  newspapers-magazines: {route: stream, stream: recycling}
+  cardboard-box: {route: stream, stream: recycling}
+  drinks-carton: {route: stream, stream: recycling}
+  pizza-box: {route: general-waste, note: "Clean card only. Greasy card goes in the black bin."}
+  tissues-kitchen-roll: {route: general-waste}
+  pet-bottle: {route: stream, stream: recycling}
+  pet-tray: {route: stream, stream: recycling}
+  hdpe-bottle: {route: stream, stream: recycling}
+  ldpe-squeezy-bottle: {route: stream, stream: recycling}
+  pp-tub: {route: stream, stream: recycling}
+  ldpe-film:
+    route: stream
+    stream: recycling
+    note: "Clean, dry, empty film goes loose in the blue bin: bread bags, carrier bags, cereal liners, mail wrap."
+    source: https://cambridge.gov.uk/plastic-recycling
+  crisp-packet:
+    route: drop-off
+    where: supermarket
+    note: "Foil or plastic pouches and metallic crisp packets are not accepted in the blue bin. Co-op soft plastics points take them."
+    source: https://cambridge.gov.uk/plastic-recycling
+  compostable-plastic:
+    route: not-accepted
+    note: "Compostable plastics are not accepted in the blue bin."
+    source: https://cambridge.gov.uk/plastic-recycling
+  food-can: {route: stream, stream: recycling}
+  drinks-can: {route: stream, stream: recycling}
+  glass-bottle: {route: stream, stream: recycling}
+  glass-jar: {route: stream, stream: recycling}
+  garden-waste: {route: stream, stream: garden}
+  food-waste: {route: stream, stream: food, note: "Check the council page: food waste may go in the green bin at your address."}
+notes:
+  - "First draft written from search summaries. Check each rule against the council A to Z before relying on it."
+  - "South Cambridgeshire lists multipack wrap and cling film as accepted soft plastics. Cambridge City's page was not confirmed."

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ svc.name }} | {{ site_name }}{% endblock %}
+{% block content %}
+<header class="page-banner">
+  <h1>{{ svc.name }}</h1>
+  <p>Rules last checked {{ svc.last_checked.strftime('%-d %B %Y') }}.
+    <a href="{{ svc.links.bin_day }}" rel="noopener">Council bin day page</a>
+    {% if svc.links.a_to_z %}&middot; <a href="{{ svc.links.a_to_z }}" rel="noopener">Council recycling A to Z</a>{% endif %}</p>
+</header>
+
+{% if svc.property_types|length > 1 %}
+<nav aria-label="Property type" class="ptypes">
+  <span>Property type</span>
+  <a href="{{ url_for('area', service=svc.id) }}" class="chip" {% if not ptype %}aria-current="page"{% endif %}>All</a>
+  {% for p in svc.property_types %}
+  <a href="{{ url_for('area', service=svc.id, pt=p) }}" class="chip" {% if ptype == p %}aria-current="page"{% endif %}>{{ p|replace('-', ' ')|capitalize }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+
+<section class="panel panel-accent">
+  <h2>Collection days</h2>
+  {% if uprn and svc.lookup %}
+    <div hx-get="{{ url_for('schedule', service=svc.id, uprn=uprn) }}" hx-trigger="load" hx-target="this" hx-select="unset" hx-swap="innerHTML" aria-busy="true" hx-on::after-swap="this.removeAttribute('aria-busy')">
+      <noscript><a href="{{ svc.links.bin_day }}">Check collection days on the council website</a></noscript>
+    </div>
+  {% elif svc.lookup %}
+    <p><a href="{{ url_for('index') }}">Enter your postcode</a> to see your collection days.</p>
+  {% else %}
+    <p>We do not show collection days for this council yet. <a href="{{ svc.links.bin_day }}" rel="noopener">Check on the council website</a>.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>What goes in each bin</h2>
+  <div class="cards">
+  {% for sid, stream in svc.streams.items() %}
+    {% set conts = by_stream[sid] %}
+    <article class="card bin-card" style="--bin: {{ conts[0].colour if conts else '#888888' }}">
+      <header>
+        <strong>{{ stream.name }}</strong>
+        {% for c in conts %}
+          <div class="container-chip"><span class="swatch" style="background:{{ c.colour }}"></span>{{ c.name }}
+            {% if c.property_types != ['all'] %}<small>({{ c.property_types|join(', ')|replace('-', ' ') }})</small>{% endif %}</div>
+        {% endfor %}
+      </header>
+      {% if stream.description %}<p>{{ stream.description }}</p>{% endif %}
+      {% if not stream_items[sid] %}
+        <p class="muted">{% if sid == 'general' %}Everything that cannot be recycled.{% else %}See the <a href="{{ svc.links.a_to_z or svc.links.bin_day }}" rel="noopener">council website</a> for what is accepted.{% endif %}</p>
+      {% endif %}
+      <ul class="pills">
+      {% for mid in stream_items[sid] %}
+        <li><a href="{{ url_for('item', mid=mid) }}">{{ materials[mid].icon or '' }} {{ materials[mid].name }}</a></li>
+      {% endfor %}
+      </ul>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+
+{% for where, label in WHERE_TEXT.items() %}
+  {% if drop_offs[where] %}
+  <section class="panel">
+    <h2>{{ WHERE_ICON[where] }} Take to {{ label }}</h2>
+    <ul class="pills">{% for mid in drop_offs[where] %}<li><a href="{{ url_for('item', mid=mid) }}">{{ materials[mid].icon or '' }} {{ materials[mid].name }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+{% endfor %}
+
+{% if not_accepted %}
+<section class="panel panel-warn">
+  <h2>🚫 Not accepted for recycling</h2>
+  <ul class="pills">{% for mid in not_accepted %}<li><a href="{{ url_for('item', mid=mid) }}">{{ materials[mid].icon or '' }} {{ materials[mid].name }}</a></li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if svc.notes %}
+<section class="panel panel-notes">
+  <h2>Notes</h2>
+  {% for note in svc.notes %}<p><small>{{ note }}</small></p>{% endfor %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Privacy | {{ site_name }}{% endblock %}
+{% block content %}
+<article class="prose">
+<h1>Privacy and cookie</h1>
+<p>This site sets one cookie, called <code>wcir_location</code>. It holds your postcode, your council, and the address number you chose. It lets us show your bins when you return. It lasts one year.</p>
+<p>The cookie stays in your browser and is sent only to this site. We use no analytics, no advertising and no tracking.</p>
+<p>When you enter a postcode, our server asks <a href="https://postcodes.io" rel="noopener">postcodes.io</a> which council covers it, and asks your council for your collection days. These requests carry the postcode or address number, and nothing else about you.</p>
+<p>You can delete the cookie at any time with the "Forget me" button in the footer.</p>
+</article>
+{% endblock %}
